@@ -44,3 +44,6 @@ serviceAccountKey.json
 firebase-debug.log
 .firebase/
 .runtimeconfig.json
+
+# Local CodePens
+codepens/

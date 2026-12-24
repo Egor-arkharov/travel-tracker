@@ -6,6 +6,7 @@ import { forwardRef, useImperativeHandle, useRef, useEffect, useState } from "re
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { updateField } from "@/store/slices/formSlice";
 import { FieldRef } from "@/types/formField";
+import { getImageError } from "@/utils/form/validateImage";
 import styles from "@/components/Form/Form.module.scss";
 
 const ImageField = forwardRef<FieldRef, { disabled?: boolean }>(({ disabled = false }, ref) => {
@@ -18,6 +19,13 @@ const ImageField = forwardRef<FieldRef, { disabled?: boolean }>(({ disabled = fa
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    const imageError = getImageError(file);
+    if (imageError) {
+      setError(imageError);
+      e.target.value = "";
+      return;
+    }
 
     const reader = new FileReader();
     reader.onloadend = () => {
