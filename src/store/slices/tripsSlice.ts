@@ -74,7 +74,7 @@ export const deleteTrip =
     if (!trip || trip.meta.isMock) return;
 
     if (uid) {
-      await deleteTripFromFirebase(uid, id);
+      await deleteTripFromFirebase(uid, id, trip.media.imageUrl);
       dispatch(removeUserTrip(id));
     } else {
       const updated = state.trips.user.filter((t) => t.id !== id);
